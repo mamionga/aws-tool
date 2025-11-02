@@ -1,0 +1,30 @@
+{
+  "main": "dist/main.js",
+  "type": "commonjs",
+  "scripts": {
+    "build": "tsc -p tsconfig.node.json && vite build",
+    "dev:be": "tsc -w -p tsconfig.node.json",
+    "dev:fe": "vite build --watch",
+    "start": "electronmon ."
+  },
+  "dependencies": {
+    "@aws-sdk/client-cloudwatch-logs": "^3.922.0",
+    "@aws-sdk/client-dynamodb": "^3.920.0",
+    "@aws-sdk/credential-providers": "^3.920.0",
+    "@aws-sdk/lib-dynamodb": "^3.921.0",
+    "@aws-sdk/util-dynamodb": "^3.921.0",
+    "electron": "33",
+    "vue": "^3.5.22"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.16",
+    "@types/node": "^24.9.2",
+    "@vitejs/plugin-vue": "^6.0.1",
+    "autoprefixer": "^10.4.21",
+    "electronmon": "^2.0.4",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.16",
+    "typescript": "^5.9.3",
+    "vite": "^7.1.12"
+  }
+}

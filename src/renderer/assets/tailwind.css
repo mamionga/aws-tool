@@ -1,0 +1,161 @@
+/* Tailwind v4 */
+@import "tailwindcss";
+
+/* =========================
+   Base / Resets
+   ========================= */
+:root {
+  color-scheme: dark; /* 🔑 ensure native controls render dark */
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+html,
+body {
+  margin: 0;
+  background: #0f172a; /* slate-900 */
+  color: #e5e7eb; /* slate-200 */
+  -webkit-text-size-adjust: 100%;
+}
+
+/* App draggable regions for Electron */
+.app-drag {
+  -webkit-app-region: drag;
+}
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* =========================
+   Focus (subtle slate ring)
+   ========================= */
+:focus {
+  outline: none;
+}
+:focus-visible {
+  outline: 2px solid #64748b; /* slate-500 */
+  outline-offset: 0;
+}
+input:focus-visible,
+select:focus-visible,
+button:focus-visible,
+textarea:focus-visible {
+  box-shadow: 0 0 0 2px #1f2937; /* slate-800 */
+  border-color: #64748b; /* slate-500 */
+}
+
+/* =========================
+   Form Controls (dark by default)
+   ========================= */
+input,
+select,
+textarea,
+button {
+  color: #e5e7eb; /* slate-200 */
+  background-color: #0b1220; /* very dark */
+  border: 1px solid #475569; /* slate-600 */
+}
+
+/* Placeholder */
+input::placeholder,
+textarea::placeholder {
+  color: #94a3b8; /* slate-400 */
+  opacity: 1;
+}
+
+/* Hover (buttons) */
+button:hover {
+  background-color: #1f2937; /* slate-800 */
+}
+
+/* Chromium autofill hack (prevents white/yellow bg) */
+input:-webkit-autofill,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-text-fill-color: #e5e7eb;
+  transition: background-color 9999s ease-in-out 0s; /* keep bg transparent */
+  box-shadow: 0 0 0 1000px #0b1220 inset !important; /* force dark bg */
+  border: 1px solid #475569;
+}
+
+/* Optional: remove native arrows/styles on selects/number (use Tailwind if you prefer) */
+/*
+input[type="number"] { -moz-appearance: textfield; }
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+select { appearance: none; }
+*/
+
+/* =========================
+   Scrollbars (Electron / WebKit)
+   ========================= */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background-color: #0f172a; /* slate-900 */
+}
+::-webkit-scrollbar-thumb {
+  background-color: #334155; /* slate-700 */
+  border-radius: 8px;
+  border: 2px solid #0f172a; /* inset look */
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: #475569; /* slate-600 */
+}
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #334155 #0f172a;
+}
+
+/* Make scrollbars easy to grab in table panes */
+.scroll-area {
+  scrollbar-gutter: stable both-edges;
+  overscroll-behavior: contain;
+}
+
+/* =========================
+   Tables / Sticky bits
+   ========================= */
+thead,
+tbody tr {
+  border-color: #334155; /* slate-700 */
+}
+
+/* If you still use data-sticky for PK/SK, keep this.
+   Your newer sticky logic uses inline styles/classes; this remains compatible. */
+th[data-sticky],
+td[data-sticky] {
+  position: sticky;
+  left: 0;
+  z-index: 10;
+  background-color: #0f172a;
+  box-shadow: inset -1px 0 #1f2937;
+}
+/* If you keep a fixed SK offset, adjust to your PK width; otherwise remove this */
+td[data-sticky="sk"],
+th[data-sticky="sk"] {
+  left: 16rem;
+}
+
+/* Selection color inside tables */
+table ::selection {
+  background: rgba(148, 163, 184, 0.25);
+}
+
+/* Fallback line clamp if Tailwind plugin isn't present */
+.line-clamp-6 {
+  display: -webkit-box;
+  -webkit-line-clamp: 6;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
